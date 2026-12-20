@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1580" viewBox="0 0 1200 1580" role="img" aria-labelledby="title desc">
+  <title id="title">SafetyDriver · Lưu đồ ba bộ đếm độc lập</title>
+  <desc id="desc">Bỏ ảnh trùng, xóa cả ba chuỗi khi mất ảnh hoặc mất mặt. Mỗi dấu hiệu có bộ đếm riêng và chỉ phát sự kiện khi vừa đạt ngưỡng 45, 45 hoặc 60 khung hình.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#466179"/></marker>
+  </defs>
+  <rect width="1200" height="1580" fill="#f6f9fc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="0" y="0" width="1200" height="114" rx="0" fill="#112e49" stroke="none" stroke-width="2"/>
+    <text x="600" y="35" font-size="18" font-weight="700" fill="#99e6d5">SAFETYDRIVER    /    TV1     •     THUẬT TOÁN NHẬN DIỆN</text>
+    <text x="600" y="83" font-size="36" font-weight="700" fill="#ffffff">Ba bộ đếm khung hình liên tiếp</text>
+    <rect x="394" y="138" width="412" height="56" rx="28" fill="#006c60" stroke="none" stroke-width="2"/>
+    <text x="600" y="173" font-size="21" font-weight="700" fill="white">Bắt đầu phiên  •  Cả ba về 0</text>
+    <path d="M600 194 V228" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="405" y="230" width="390" height="58" rx="15" fill="white" stroke="#466179" stroke-width="2"/>
+    <text x="600" y="266" font-size="20" font-weight="700" fill="#112e49">Nhận sự kiện của phiên hiện tại</text>
+    <path d="M795 259 H850" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="852" y="218" width="320" height="82" rx="15" fill="#fff3eb" stroke="#e7b397" stroke-width="2"/>
+    <text x="1012" y="254" font-size="20" font-weight="700" fill="#a03d20">Dừng hoặc ngắt luồng</text>
+    <text x="1012" y="281" font-size="18" font-weight="400" fill="#112e49">Xóa cả ba, đóng phiên</text>
+    <text x="1012" y="327" font-size="18" font-weight="400" fill="#405f79">Báo lỗi nếu luồng bị ngắt</text>
+    <text x="199" y="254" font-size="19" font-weight="700" fill="#405f79">Bỏ qua sự kiện</text>
+    <text x="199" y="279" font-size="19" font-weight="400" fill="#405f79">từ phiên cũ</text>
+    <path d="M600 288 V339" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="690" y="320" font-size="18" font-weight="700" fill="#405f79">Khung hình</text>
+    <path d="M600 340 l170 52 l-170 52 l-170 -52Z" fill="#fff" stroke="#466179" stroke-width="2"/>
+    <text x="600" y="399" font-size="21" font-weight="700" fill="#112e49">ID mới hơn?</text>
+    <path d="M430 392 H351" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="390" y="378" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <rect x="30" y="351" width="320" height="82" rx="15" fill="#ebf0f6" stroke="#b7c8d7" stroke-width="2"/>
+    <text x="190" y="387" font-size="20" font-weight="700" fill="#405f79">Bỏ ảnh trùng hoặc cũ</text>
+    <text x="190" y="414" font-size="18" font-weight="400" fill="#112e49">Giữ số đếm, chờ ảnh sau</text>
+    <path d="M600 444 V499" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="627" y="477" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <path d="M600 500 l208 52 l-208 52 l-208 -52Z" fill="#fff" stroke="#466179" stroke-width="2"/>
+    <text x="600" y="559" font-size="20" font-weight="700" fill="#112e49">Thiếu ảnh trước đó?</text>
+    <path d="M808 552 H850" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="828" y="539" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <rect x="852" y="511" width="320" height="82" rx="15" fill="#fff3eb" stroke="#e7b397" stroke-width="2"/>
+    <text x="1012" y="547" font-size="20" font-weight="700" fill="#a03d20">Xóa cả ba bộ đếm</text>
+    <text x="1012" y="574" font-size="18" font-weight="400" fill="#112e49">Vẫn xét ảnh hiện tại</text>
+    <path d="M600 604 V662" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="641" y="626" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <path d="M1012 593 V635 H600" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="600" cy="635" r="5" fill="#466179"/>
+    <rect x="417" y="664" width="366" height="50" rx="15" fill="#e4eef8" stroke="#afc7df" stroke-width="2"/>
+    <text x="600" y="696" font-size="20" font-weight="700" fill="#112e49">Ghi nhận ID hiện tại</text>
+    <path d="M600 714 V750" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 752 l170 52 l-170 52 l-170 -52Z" fill="#fff" stroke="#466179" stroke-width="2"/>
+    <text x="600" y="811" font-size="20" font-weight="700" fill="#112e49">Thấy mặt tài xế?</text>
+    <path d="M430 804 H351" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="390" y="789" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <rect x="30" y="763" width="320" height="82" rx="15" fill="#fff3eb" stroke="#e7b397" stroke-width="2"/>
+    <text x="190" y="799" font-size="20" font-weight="700" fill="#a03d20">Xóa cả ba bộ đếm</text>
+    <text x="190" y="826" font-size="18" font-weight="400" fill="#112e49">Báo mất mặt, chờ ảnh sau</text>
+    <path d="M600 856 V896" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="626" y="883" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <path d="M210 896 H990" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M210 896 V925" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="28" y="927" width="364" height="446" rx="20" fill="#e2f5ef" stroke="none" stroke-width="2"/>
+    <text x="210" y="965" font-size="23" font-weight="700" fill="#006c60">NHẮM MẮT   /   45</text>
+    <text x="210" y="997" font-size="19" font-weight="400" fill="#112e49">EAR thấp ở cả hai mắt</text>
+    <path d="M210 1020 l162 52 l-162 52 l-162 -52Z" fill="#fff" stroke="#006c60" stroke-width="2"/>
+    <text x="210" y="1068" font-size="18" font-weight="700" fill="#112e49">Đo được và</text>
+    <text x="210" y="1090" font-size="18" font-weight="700" fill="#112e49">có dấu hiệu?</text>
+    <path d="M210 1124 V1142 H124 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M210 1142 H296 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="159" y="1135" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <text x="261" y="1135" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <rect x="46" y="1184" width="156" height="76" rx="15" fill="white" stroke="#006c60" stroke-width="2"/>
+    <text x="124" y="1215" font-size="19" font-weight="700" fill="#006c60">Tăng 1</text>
+    <text x="124" y="1240" font-size="18" font-weight="400" fill="#112e49">tối đa 45</text>
+    <rect x="218" y="1184" width="156" height="76" rx="15" fill="white" stroke="#006c60" stroke-width="2"/>
+    <text x="296" y="1215" font-size="19" font-weight="700" fill="#006c60">Về 0</text>
+    <text x="296" y="1240" font-size="18" font-weight="400" fill="#112e49">riêng nhánh</text>
+    <path d="M124 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M296 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="46" y="1287" width="328" height="65" rx="15" fill="#006c60" stroke="none" stroke-width="2"/>
+    <text x="210" y="1314" font-size="18" font-weight="700" fill="white">Chỉ phát EYE khi tăng</text>
+    <text x="210" y="1338" font-size="18" font-weight="700" fill="white">từ 44 lên 45</text>
+    <path d="M210 1352 V1410" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M600 896 V925" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="418" y="927" width="364" height="446" rx="20" fill="#e6effd" stroke="none" stroke-width="2"/>
+    <text x="600" y="965" font-size="23" font-weight="700" fill="#2457a4">NGÁP   /   45</text>
+    <text x="600" y="997" font-size="19" font-weight="400" fill="#112e49">MAR và độ mở bên vượt ngưỡng</text>
+    <path d="M600 1020 l162 52 l-162 52 l-162 -52Z" fill="#fff" stroke="#2457a4" stroke-width="2"/>
+    <text x="600" y="1068" font-size="18" font-weight="700" fill="#112e49">Đo được và</text>
+    <text x="600" y="1090" font-size="18" font-weight="700" fill="#112e49">có dấu hiệu?</text>
+    <path d="M600 1124 V1142 H514 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 1142 H686 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="549" y="1135" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <text x="651" y="1135" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <rect x="436" y="1184" width="156" height="76" rx="15" fill="white" stroke="#2457a4" stroke-width="2"/>
+    <text x="514" y="1215" font-size="19" font-weight="700" fill="#2457a4">Tăng 1</text>
+    <text x="514" y="1240" font-size="18" font-weight="400" fill="#112e49">tối đa 45</text>
+    <rect x="608" y="1184" width="156" height="76" rx="15" fill="white" stroke="#2457a4" stroke-width="2"/>
+    <text x="686" y="1215" font-size="19" font-weight="700" fill="#2457a4">Về 0</text>
+    <text x="686" y="1240" font-size="18" font-weight="400" fill="#112e49">riêng nhánh</text>
+    <path d="M514 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M686 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="436" y="1287" width="328" height="65" rx="15" fill="#2457a4" stroke="none" stroke-width="2"/>
+    <text x="600" y="1314" font-size="18" font-weight="700" fill="white">Chỉ phát YAWN khi tăng</text>
+    <text x="600" y="1338" font-size="18" font-weight="700" fill="white">từ 44 lên 45</text>
+    <path d="M600 1352 V1410" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M990 896 V925" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="808" y="927" width="364" height="446" rx="20" fill="#f0eafb" stroke="none" stroke-width="2"/>
+    <text x="990" y="965" font-size="23" font-weight="700" fill="#694395">GỤC ĐẦU   /   60</text>
+    <text x="990" y="997" font-size="19" font-weight="400" fill="#112e49">Góc cúi vượt ngưỡng</text>
+    <path d="M990 1020 l162 52 l-162 52 l-162 -52Z" fill="#fff" stroke="#694395" stroke-width="2"/>
+    <text x="990" y="1068" font-size="18" font-weight="700" fill="#112e49">Đo được và</text>
+    <text x="990" y="1090" font-size="18" font-weight="700" fill="#112e49">có dấu hiệu?</text>
+    <path d="M990 1124 V1142 H904 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M990 1142 H1076 V1182" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="939" y="1135" font-size="17" font-weight="700" fill="#006c60">Có</text>
+    <text x="1041" y="1135" font-size="17" font-weight="700" fill="#a03d20">Không</text>
+    <rect x="826" y="1184" width="156" height="76" rx="15" fill="white" stroke="#694395" stroke-width="2"/>
+    <text x="904" y="1215" font-size="19" font-weight="700" fill="#694395">Tăng 1</text>
+    <text x="904" y="1240" font-size="18" font-weight="400" fill="#112e49">tối đa 60</text>
+    <rect x="998" y="1184" width="156" height="76" rx="15" fill="white" stroke="#694395" stroke-width="2"/>
+    <text x="1076" y="1215" font-size="19" font-weight="700" fill="#694395">Về 0</text>
+    <text x="1076" y="1240" font-size="18" font-weight="400" fill="#112e49">riêng nhánh</text>
+    <path d="M904 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M1076 1260 V1287" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="826" y="1287" width="328" height="65" rx="15" fill="#694395" stroke="none" stroke-width="2"/>
+    <text x="990" y="1314" font-size="18" font-weight="700" fill="white">Chỉ phát NOD khi tăng</text>
+    <text x="990" y="1338" font-size="18" font-weight="700" fill="white">từ 59 lên 60</text>
+    <path d="M990 1352 V1410" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M210 1410 H990" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M600 1410 V1443" fill="none" stroke="#466179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="180" y="1445" width="840" height="76" rx="15" fill="#112e49" stroke="none" stroke-width="2"/>
+    <text x="600" y="1477" font-size="23" font-weight="700" fill="white">Gửi trạng thái và mọi cảnh báo mới của ảnh này</text>
+    <text x="600" y="1505" font-size="19" font-weight="400" fill="#bce4f9">Chờ sự kiện tiếp theo trong cùng phiên</text>
+    <text x="600" y="1559" font-size="19" font-weight="400" fill="#405f79">Mỗi nhánh chỉ báo một lần cho đến khi bộ đếm của nhánh đó trở về 0.</text>
+  </g>
+</svg>
