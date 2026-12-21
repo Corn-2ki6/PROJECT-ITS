@@ -17,6 +17,7 @@
 - [9. Bảo vệ dữ liệu](#9-bảo-vệ-dữ-liệu)
 - [10. Công nghệ](#10-công-nghệ)
 - [11. Báo cáo và bàn giao](#11-báo-cáo-và-bàn-giao)
+- [12. Quản lý dự án và tài liệu yêu cầu](#12-quản-lý-dự-án-và-tài-liệu-yêu-cầu)
 
 ## 1. Tổng quan
 
@@ -381,6 +382,18 @@ Chạy TC01–TC20 trên cả Android và iOS. Ghi riêng kết quả và các K
 | Quyền riêng tư | 5% |
 | Báo cáo và demo | 5% |
 | Quản lý và đóng góp | 5% |
+
+## 12. Quản lý dự án và tài liệu yêu cầu
+
+Các tài liệu điều phối, đặc tả và kiến trúc cho tuần 1 nằm trong `docs/`:
+
+- [WBS, lộ trình, quy ước Git và quản lý rủi ro](docs/project-management/WBS.md)
+- [Bảng công việc dạng CSV để nhập vào GitHub Projects](docs/project-management/PROJECT_BOARD.csv)
+- [Báo cáo tuần 1 và checkpoint 25/12/2026](docs/project-management/Weekly_Report.md)
+- [Đặc tả yêu cầu phần mềm (SRS)](docs/requirements/SRS.md)
+- [Kiến trúc ITS bốn lớp và luồng dữ liệu](docs/architecture/System_Architecture.md)
+
+Board CSV là bản khởi tạo: trạng thái của các thành viên phản ánh việc chưa có link bàn giao trong repository tại thời điểm tạo, không khẳng định họ chưa làm việc ở nơi khác. Cập nhật issue và trạng thái sau khi có sản phẩm/link thực tế.
 
 ---
 

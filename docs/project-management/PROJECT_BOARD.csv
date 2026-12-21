@@ -1,0 +1,10 @@
+ID,Title,Assignee,Status,Week,Due,Priority,Acceptance criteria,Deliverable
+SD-01,"So sánh landmarks và thuật toán bộ đếm",TV1,Ready,1,2026-12-27,High,"So sánh MediaPipe/ML Kit; mã giả và lưu đồ; reset khi mất dấu hiệu/mặt/frame; ngưỡng 45/45/60",docs/ai/AI_Research.md; docs/ai/Detection_Algorithm.md
+SD-02,"Khảo sát camera, pipeline và SQLite",TV2,Ready,1,2026-12-27,High,"So sánh CameraX/AVFoundation/VisionCamera; mô tả frame loss/duplicate và data flow",docs/architecture/Camera_Pipeline.md; docs/architecture/Database_Design.md
+SD-03,"User flow và sáu màn hình ứng dụng",TV3,Ready,1,2026-12-27,High,"Có link Figma cho Home, Monitoring, Alert, History, Settings, Camera Permission",docs/ui/User_Flow.md; Figma link
+SD-04,"Test plan, 20 test cases và data plan",TV4,Ready,1,2026-12-27,High,"Có DR/FAR/TTD/MTTD/FPS; F01-F08; thiết bị và consent; mô phỏng chỉ khi xe đứng yên",docs/testing/Test_Plan.md; docs/testing/Test_Cases.xlsx; docs/testing/Dataset_Plan.md
+SD-05,"SRS và phạm vi MVP",TV5,In Progress,1,2026-12-25,High,"FR/NFR, ngoài phạm vi, ngưỡng frame, privacy và tiêu chí nghiệm thu được ghi rõ",docs/requirements/SRS.md
+SD-06,"Kiến trúc ITS bốn lớp và data flow",TV5,In Progress,1,2026-12-25,High,"Sơ đồ bốn lớp, pipeline, ranh giới dữ liệu, lỗi và quyết định mở",docs/architecture/System_Architecture.md
+SD-07,"WBS, board, quy ước Git và báo cáo tuần",TV5,In Progress,1,2026-12-27,High,"Issue mỗi thành viên, owner/hạn/acceptance, milestones, risks, báo cáo tuần được cập nhật",docs/project-management/WBS.md; docs/project-management/Weekly_Report.md
+SD-08,"Tích hợp và kiểm tra luồng camera tới app",TV2; TV3; TV5,Backlog,3,2027-01-10,High,"Frame từ camera tới xử lý và trạng thái hiển thị trên thiết bị; blocker/thiết bị được ghi",Integration report
+SD-09,"Tổng hợp báo cáo, demo và bàn giao",TV5; cả nhóm,Backlog,6,2027-01-31,High,"Checklist mã nguồn, test, KPI, báo cáo, slide, demo, hướng dẫn và giới hạn được cập nhật",Final report and handover checklist
