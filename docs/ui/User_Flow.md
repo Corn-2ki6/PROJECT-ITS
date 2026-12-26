@@ -30,7 +30,7 @@
     - Đã có quyền camera → Vào thẳng **Giám sát**.
 - **Tại màn Giám sát:**
   - Nhấn **Dừng giám sát** → Quay về **Trang chủ**.
-  - Nhận cảnh báo từ AI → Hiển thị màn/lớp phủ **Cảnh báo** kèm âm thanh & rung → Nhấn **Tôi đã tỉnh táo** để quay lại **Giám sát**.
+  - Nhận cảnh báo từ AI → Hiển thị màn/lớp phủ **Cảnh báo** kèm âm thanh & rung → Nhấn **Đã nhận cảnh báo** để quay lại **Giám sát**.
 
 ## 4. Quy ước trạng thái giao diện (Phối hợp TV2 & TV4)
 Hệ thống nhận diện thống nhất mục tiêu **30 FPS**; ngưỡng **45 frame** cho nhắm mắt và ngáp, **60 frame** cho gục đầu.
@@ -38,8 +38,17 @@ Hệ thống nhận diện thống nhất mục tiêu **30 FPS**; ngưỡng **45
 | Trạng thái từ TV2/AI | Phản hồi trên UI (màu sắc & nội dung) | Âm thanh / Rung |
 | :--- | :--- | :--- |
 | `NORMAL` | Badge xanh lá `#22C55E`: "Đang giám sát – Tỉnh táo" | Không |
+| `POTENTIAL` | Chỉ báo vàng “Đang theo dõi dấu hiệu” | Không |
+| `LIMITED` | Nêu rõ vùng không đánh giá được | Không |
 | `NO_FACE` | Banner vàng cam `#F59E0B`: "Không thấy khuôn mặt" | Không |
 | `CAMERA_ERROR` | Banner vàng cam `#F59E0B`: "Lỗi camera – vui lòng kiểm tra lại" | Không |
-| `ALERT_EYE` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Nhắm mắt quá 45 frame" | Có |
-| `ALERT_YAWN` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Ngáp quá 45 frame" | Có |
-| `ALERT_HEAD` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Gục đầu quá 60 frame" | Có |
+| `ALERT_EYE` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Nhắm mắt đủ 45 frame" | Có |
+| `ALERT_YAWN` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Ngáp đủ 45 frame" | Có |
+| `ALERT_HEAD` | Màn Cảnh báo đỏ `#EF4444`: "Cảnh báo: Gục đầu đủ 60 frame" | Có |
+
+## 5. Ánh xạ kết quả nhận diện sang giao diện
+
+- Khi bắt đầu, hiển thị “Đang khởi động camera” cho `Waiting`. Khi nhận `Stopped`, đóng màn giám sát và trở về Trang chủ.
+- Ánh xạ `Normal`, `Potential Drowsiness`, `Limited`, `Face Not Detected` lần lượt sang NORMAL, POTENTIAL, LIMITED, NO_FACE. Với `System Error`, hiển thị lỗi camera nếu biết nguyên nhân, nếu không thì báo “Giám sát bị gián đoạn” và cho phép thử lại hoặc dừng.
+- Chỉ phát cảnh báo mới khi danh sách `alerts` có mã mới. EYE, YAWN và NOD tương ứng với ALERT_EYE, ALERT_YAWN và ALERT_HEAD. Phát ngay tại frame thứ 45, 45 và 60 tương ứng. Nếu nhiều mã cùng đến, hiển thị đủ lý do và phát một âm thanh chung. Rung theo cài đặt nếu được hỗ trợ.
+- Khi `Drowsy` vẫn còn nhưng danh sách cảnh báo mới rỗng, giữ chỉ báo đỏ và không phát lại âm thanh. Xác nhận trên giao diện chỉ tắt cảnh báo hiện tại, không đặt lại bộ đếm AI.
