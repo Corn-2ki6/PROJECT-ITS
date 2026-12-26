@@ -77,4 +77,38 @@ Quy trình thu thập dữ liệu dự kiến gồm:
 Dữ liệu cần được thu thập trong các điều kiện khác nhau nhằm đánh giá khả năng nhận diện của hệ thống:
 
 - Ánh sáng đầy đủ.
-- Ánh sáng yếu ở mức
+- Ánh sáng yếu ở mức vẫn quan sát được người tham gia. Nếu không thể xác định dấu hiệu, ghi Low Quality và lý do.
+- Thay đổi từng yếu tố như góc mặt, kính hoặc khoảng cách. Ghi điều kiện thực tế cho từng mẫu.
+- Chỉ mô phỏng khi xe đứng yên, ở vị trí an toàn hoặc trong phòng thử. Không thực hiện khi đang lái xe. Dừng ngay khi người tham gia yêu cầu hoặc thấy khó chịu.
+
+## 4. Gán nhãn và kiểm tra chất lượng
+
+Một mẫu là một đoạn thử có điểm bắt đầu và kết thúc rõ ràng. Ghi nhãn theo quan sát độc lập trước khi xem kết quả AI. Nếu nhiều dấu hiệu xuất hiện cùng lúc, ghi một dòng cho mỗi dấu hiệu cùng mã mẫu và chỉ tính đoạn đó một lần khi tổng hợp số mẫu.
+
+| Trường | Cách ghi |
+|---|---|
+| sample_id, participant_code | Mã mẫu duy nhất và mã người tham gia ẩn danh trong bảng nhãn |
+| split | calibration hoặc evaluation. Tất cả mẫu của một người phải ở cùng một tập |
+| device, os, fps | Mã thiết bị, phiên bản hệ điều hành, FPS thu thực tế |
+| condition, label | Điều kiện thử và nhãn theo mục 2.1 |
+| start_frame, end_frame | ID frame nguồn đầu và cuối, tính cả hai. Tách chuỗi khi mất frame hoặc mất mặt |
+| onset_ms, end_ms | Mốc bắt đầu và kết thúc theo cùng đồng hồ đơn điệu với ứng dụng |
+| quality, reason | Hợp lệ, cần xem lại hoặc không đánh giá được, kèm lý do |
+
+TV4 kiểm tra mã trùng, mốc thời gian, khoảng trống và nhãn thiếu. Nhờ người thứ hai rà soát các đoạn không rõ, ghi lại bất đồng và quyết định cuối. Khóa tập đánh giá trước khi đo KPI. Không dùng tập này để chỉnh ngưỡng.
+
+## 5. Đối chiếu với kết quả ứng dụng
+
+- Với frame nguồn hợp lệ, chỉ tính mỗi ID một lần. Kỳ vọng một cảnh báo khi nhắm mắt hoặc ngáp đạt 45 frame liên tiếp, gục đầu đạt 60 frame nếu triển khai. Không phát lại trong cùng chuỗi.
+- Đánh giá riêng từng dấu hiệu và thiết bị. Ghi kết quả theo mẫu trong [sổ kiểm thử](Test_Cases.xlsx), dùng một đoạn thử cho mỗi tình huống đơn và đối chiếu theo [kế hoạch kiểm thử](Test_Plan.md). Kiểm tra riêng các chuỗi bị ngắt và cảnh báo lặp.
+- Báo cáo số mẫu thực tế theo nhóm, các trường hợp không thể giám sát và lý do. Không coi mẫu không quan sát được là âm tính. Ghi riêng các lần bỏ sót và chỉ tính TTD cho lần phát hiện thành công.
+
+## 6. Đồng ý, lưu trữ và xóa dữ liệu
+
+Trước khi thu, TV4 ghi nhận phạm vi đồng ý, người được xem, ngày hết hạn lưu và cách yêu cầu rút lại. Nếu thiếu xác nhận, không thu mẫu. Ưu tiên quan sát trực tiếp và lưu nhãn. Chỉ ghi hình kiểm thử khi có đồng ý riêng cho việc ghi hình.
+
+Lưu thông tin đồng ý và bảng đối chiếu danh tính tách khỏi dữ liệu thử. Chỉ người được phép mới truy cập kho lưu trữ có kiểm soát. Không đưa video, ảnh mặt, thông tin liên hệ hay phiếu đồng ý lên GitHub. Khi hết hạn hoặc có yêu cầu rút lại, TV4 xóa mẫu và các bản sao thuộc phạm vi quản lý, cập nhật danh sách mẫu và ghi ngày xử lý.
+
+## 7. Điều kiện bắt đầu thu
+
+TV4 xác nhận thiết bị Android và iOS, người rà soát nhãn, nơi lưu và thời hạn xóa với TV5 trước buổi thử. Ghi các mục chưa xác nhận vào Issue. Kế hoạch tuần 1 chưa xác nhận đã thu đủ 100 mẫu hay đã đo KPI.
