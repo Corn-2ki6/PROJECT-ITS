@@ -44,7 +44,7 @@ Mục tiêu là xây dựng nguyên mẫu Android/iOS xử lý tại thiết b�
 - Thành viên ghi tiến độ, link sản phẩm, việc tiếp theo và blocker ngay trong issue.
 - TV5 rà soát board, phụ thuộc liên nhóm và trạng thái mốc; tổng hợp báo cáo tuần.
 - Khi thay đổi phạm vi/ngưỡng, ghi quyết định, lý do, người chấp thuận và tài liệu bị ảnh hưởng; cập nhật issue/WBS/SRS.
-- Trạng thái hiện tại trong repository: tài liệu nền và quản lý tuần 1 đang được tạo; chưa có bằng chứng để coi module app/AI/camera đã hoàn thành.
+- Xem [báo cáo tuần 1](Weekly_Report.md) để đối chiếu sản phẩm thực tế với đường dẫn dự kiến trong WBS. Review nghĩa là đã có tài liệu để rà soát.
 
 ## Rủi ro và ứng phó
 
@@ -57,4 +57,3 @@ Mục tiêu là xây dựng nguyên mẫu Android/iOS xử lý tại thiết b�
 | Thiếu dữ liệu có đồng ý/nhãn | Cao | TV4 lập kế hoạch đồng ý, giấy phép và nhãn; không dùng dữ liệu không rõ quyền | TV4 |
 | Rò rỉ video/metadata nhạy cảm | Rất cao | Xử lý on-device, tối thiểu hóa metadata, cấm dữ liệu mặt trong repo | Cả nhóm |
 | Tích hợp trễ/xung đột Git | Trung bình | Merge nhỏ thường xuyên, PR review, tích hợp từ tuần 3 | TV5 |
-

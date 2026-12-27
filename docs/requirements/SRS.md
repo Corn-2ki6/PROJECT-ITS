@@ -25,7 +25,7 @@ Tự động phanh/điều khiển xe, tích hợp trực tiếp ECU, nhận d�
 
 - Tài xế sử dụng điện thoại đặt cố định, camera nhìn được khuôn mặt.
 - Các thành viên phát triển và kiểm thử trên thiết bị Android/iOS có sẵn.
-- MediaPipe Face Landmarker, ML Kit và các công nghệ camera đang là phương án khảo sát; nhóm chốt lựa chọn sau đánh giá tuần 1.
+- Phương án thử nghiệm là MediaPipe Face Landmarker với CameraX và AVFoundation. Xem [căn cứ lựa chọn và phạm vi MVP](../project-management/Handover.md).
 - Ngưỡng đặc trưng EAR/MAR/góc đầu phải hiệu chỉnh bằng dữ liệu phù hợp; ngưỡng frame trong tài liệu này là tiêu chí tuần 1 đã thống nhất.
 
 ## 3. Yêu cầu chức năng
@@ -63,7 +63,7 @@ Tự động phanh/điều khiển xe, tích hợp trực tiếp ECU, nhận d�
 ## 6. Chưa chốt và phụ thuộc
 
 - Ngưỡng EAR, MAR và góc cúi đầu; cần khảo sát/hiệu chỉnh và TV4 đánh giá.
-- Lựa chọn thư viện landmarks, camera và cách tích hợp native đa nền tảng.
+- Nhóm duyệt phương án thử nghiệm và xác nhận phiên bản tương thích sau khi build trên cả hai nền tảng.
 - Danh sách thiết bị, nguồn dữ liệu có giấy phép/đồng ý và tiêu chí KPI định lượng.
 - Lịch sử sự kiện là Should-have; TV5 và nhóm xác nhận khả năng trong tuần 2.
 
@@ -75,3 +75,14 @@ Tự động phanh/điều khiển xe, tích hợp trực tiếp ECU, nhận d�
 | Công việc và người phụ trách | [WBS](../project-management/WBS.md), [Project Board](../project-management/PROJECT_BOARD.csv) |
 | Kế hoạch/ca kiểm thử | TV4 bàn giao `docs/testing/Test_Plan.md`, `Test_Cases.xlsx`, `Dataset_Plan.md` theo kế hoạch tuần 1. |
 
+## 8. Use Case tuần 1
+
+Tác nhân chính là tài xế. Hệ điều hành quản lý quyền và quyền truy cập camera. Bảng dưới đây mô tả hành vi dự kiến để đối chiếu với [luồng giao diện](../ui/User_Flow.md).
+
+| Mã và yêu cầu | Điều kiện khởi đầu | Luồng chính và kết quả | Ngoại lệ |
+|---|---|---|---|
+| UC01 · Cấp quyền · FR-01 | Tài xế chọn bắt đầu khi chưa cấp quyền | Ứng dụng giải thích mục đích, hệ điều hành hỏi quyền. Khi được cấp, chuyển đến UC02. | Nếu từ chối, giữ camera đóng và hiển thị hướng dẫn cấp lại quyền. |
+| UC02 · Giám sát · FR-02–05, FR-07 | Có quyền camera và yêu cầu bắt đầu | Mở camera trước, khởi tạo ba bộ đếm, đánh giá từng frame mới và hiển thị trạng thái. Khi đạt ngưỡng, chuyển sang UC03. | Nếu camera lỗi, báo lỗi. Mất mặt hoặc đứt luồng đặt lại cả ba bộ đếm. Bỏ qua frame trùng. |
+| UC03 · Nhận cảnh báo · FR-04–07 | Đang giám sát và một chuỗi vừa chạm ngưỡng | Hiển thị lý do và cảnh báo một lần. Tiếp tục theo dõi các chuỗi độc lập. | Chuỗi kéo dài không phát lại. Khi dấu hiệu mất, đặt lại bộ đếm tương ứng để có thể phát hiện chuỗi mới. |
+| UC04 · Dừng · FR-02, FR-05 | Tài xế chọn dừng trong phiên | Dừng nhận frame, giải phóng camera, xóa trạng thái bộ đếm và về Home. | Nếu đang mất mặt, vẫn cho phép kết thúc phiên. |
+| UC05 · Quản lý lịch sử · FR-08 | Chỉ áp dụng nếu nhóm bật lịch sử trong MVP | Tài xế mở History, xem metadata hoặc xóa bản ghi và xem danh sách cập nhật. | Nếu không có bản ghi, hiển thị danh sách trống. |
