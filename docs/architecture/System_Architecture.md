@@ -61,8 +61,29 @@ Camera và xử lý hình ảnh nằm trên thiết bị; repository chỉ chứ
 
 | Quyết định | Phụ trách | Hạn dự kiến | Trạng thái |
 |---|---|---|---|
-| MediaPipe Face Landmarker hay ML Kit | TV1 | 27/12/2026 | Đang khảo sát |
-| CameraX/AVFoundation/VisionCamera và cách tích hợp | TV2 | 27/12/2026 | Đang khảo sát |
+| MediaPipe Face Landmarker, dự phòng ML Kit | TV1 | 27/12/2026 | Đề xuất thử nghiệm, chờ duyệt |
+| CameraX và AVFoundation qua adapter native, dự phòng VisionCamera | TV2 | 27/12/2026 | Đề xuất thử nghiệm, chờ duyệt |
 | SQLite schema và phạm vi lịch sử | TV2, TV5 | Tuần 2 | Chưa chốt |
 | Thiết bị và ngưỡng EAR/MAR/góc đầu | TV1, TV4 | Tuần 2–3 | Chưa chốt |
 
+## Sơ đồ luồng dữ liệu (DFD mức 1)
+
+```mermaid
+flowchart LR
+  U[Tài xế] -->|Yêu cầu bắt đầu hoặc dừng| A((1.0 Quản lý phiên))
+  A -->|Yêu cầu quyền| OS[Hệ điều hành]
+  OS -->|Kết quả cấp quyền| A
+  A -->|Trạng thái phiên| B((2.0 Nhận và kiểm tra frame))
+  C[Camera trước] -->|Ảnh và thời điểm lấy mẫu| B
+  B -->|Frame mới hoặc thông tin gián đoạn| D((3.0 Nhận diện và đếm))
+  D -->|Trạng thái và sự kiện chạm ngưỡng| E((4.0 Hiển thị và cảnh báo))
+  A -->|Quyền và lỗi phiên| E
+  E -->|Phản hồi và lý do cảnh báo| U
+  D -->|Metadata sự kiện nếu bật lịch sử| S[(D1 SQLite)]
+  U -->|Yêu cầu xem hoặc xóa| H((5.0 Quản lý lịch sử))
+  H -->|Truy vấn hoặc lệnh xóa| S
+  S -->|Bản ghi và kết quả thao tác| H
+  H -->|Danh sách cập nhật| U
+```
+
+Ảnh chỉ được xử lý trong bộ nhớ trên thiết bị. D1 và tiến trình 5.0 phụ thuộc quyết định về FR-08. Khi phiên kết thúc, tiến trình 2.0 ngừng cấp frame và báo kết thúc cho 3.0 để đặt lại cả ba bộ đếm.

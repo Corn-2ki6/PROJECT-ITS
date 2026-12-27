@@ -65,7 +65,7 @@ flowchart BT
 |---|---|---|---|
 | Perception | Thu nhận hình ảnh | Camera trước qua CameraX (Android) hoặc AVFoundation (iOS) | Video frames |
 | Communication | Truyền frame và sự kiện nội bộ | Camera API, Native Bridge, Event Listener | Luồng dữ liệu |
-| Processing | Tiền xử lý, nhận diện và phân loại trạng thái | MediaPipe hoặc ML Kit, EAR, MAR, Head Pose, Edge AI | Trạng thái tài xế |
+| Processing | Tiền xử lý, nhận diện và phân loại trạng thái | MediaPipe Face Landmarker, dự phòng ML Kit, EAR, MAR, Head Pose, Edge AI | Trạng thái tài xế |
 | Application | Hiển thị, cảnh báo, lưu lịch sử | React Native, TypeScript, SQLite | Cảnh báo và nhật ký |
 
 Lớp truyền thông trong MVP chủ yếu là kết nối nội bộ trên điện thoại. Wi-Fi, 4G/5G và V2X là hướng mở rộng, không bắt buộc để giám sát hoạt động.
@@ -335,7 +335,7 @@ Chạy TC01–TC20 trên cả Android và iOS. Ghi riêng kết quả và các K
 | UI/UX | Figma |
 | Mobile | React Native, Expo Development Build, TypeScript |
 | Native camera | Kotlin và CameraX (Android), Swift và AVFoundation (iOS) |
-| Computer Vision | MediaPipe hoặc ML Kit |
+| Computer Vision | MediaPipe Face Landmarker, dự phòng ML Kit |
 | AI thử nghiệm | Python, OpenCV; TensorFlow Lite nếu cần |
 | Storage | SQLite |
 | IDE | VS Code, Android Studio (Android), Xcode (iOS) |
@@ -393,7 +393,7 @@ Các tài liệu điều phối, đặc tả và kiến trúc cho tuần 1 nằm
 - [Đặc tả yêu cầu phần mềm (SRS)](docs/requirements/SRS.md)
 - [Kiến trúc ITS bốn lớp và luồng dữ liệu](docs/architecture/System_Architecture.md)
 
-Board CSV là bản khởi tạo: trạng thái của các thành viên phản ánh việc chưa có link bàn giao trong repository tại thời điểm tạo, không khẳng định họ chưa làm việc ở nơi khác. Cập nhật issue và trạng thái sau khi có sản phẩm/link thực tế.
+Ngày 27/12/2026, cả bảy đầu việc tuần 1 đã có hồ sơ để rà soát. SD-03 chờ quyền Figma. Xem [điều kiện chốt M1](docs/project-management/Weekly_Report.md) và [hồ sơ bàn giao theo từng issue](docs/project-management/Handover.md). Trạng thái CSV được cập nhật thủ công.
 
 ---
 
